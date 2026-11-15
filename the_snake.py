@@ -1,5 +1,6 @@
-from random import choice, randint
 import os
+from random import choice, randint
+
 import pygame
 
 # Константы для размеров поля и сетки:
@@ -68,7 +69,7 @@ def save_scores(scores):
     """Сохраняет список рекордов в файл."""
     with open(SCORE_FILE, 'w', encoding='utf-8') as f:
         for score in scores:
-            f.write(f"{score}\n")
+            f.write(f'{score}\n')
 
 
 def update_leaderboard(new_score):
@@ -325,13 +326,13 @@ def handle_keys(snake, game_state):
 def draw_start_screen(font_large, font_medium, font_small):
     """Отрисовывает стартовый экран."""
     screen.fill(BOARD_BACKGROUND_COLOR)
-    draw_text(screen, "Игра Змейка", font_large, SNAKE_COLOR, -80)
+    draw_text(screen, 'Игра Змейка', font_large, SNAKE_COLOR, -80)
     draw_text(
-        screen, "Нажмите ПРОБЕЛ, чтобы начать",
+        screen, 'Нажмите ПРОБЕЛ, чтобы начать',
         font_medium, TEXT_COLOR, 0
     )
     draw_text(
-        screen, "Управление: стрелки на клавиатуре",
+        screen, 'Управление: стрелки на клавиатуре',
         font_small, HINT_COLOR, 60
     )
     pygame.display.update()
@@ -342,25 +343,25 @@ def draw_game_over_screen(snake, top_scores, fonts):
     font_large, font_medium, font_small, font_leaderboard = fonts
     screen.fill(BOARD_BACKGROUND_COLOR)
 
-    draw_text(screen, "Игра окончена", font_large, APPLE_COLOR, -170)
+    draw_text(screen, 'Игра окончена', font_large, APPLE_COLOR, -170)
     draw_text(
-        screen, f"Ваш счет: {snake.length - 1}",
+        screen, f'Ваш счет: {snake.length - 1}',
         font_medium, TEXT_COLOR, -100
     )
     draw_text(
-        screen, "--- ТОП-3 РЕКОРДОВ ---",
+        screen, '--- ТОП-3 РЕКОРДОВ ---',
         font_medium, HINT_COLOR, -30
     )
 
     for i, score in enumerate(top_scores):
         color = GOLD_COLOR if i == 0 else TEXT_COLOR
         draw_text(
-            screen, f"{i + 1}. {score} очков",
+            screen, f'{i + 1}. {score} очков',
             font_leaderboard, color, 15 + i * 30
         )
 
     draw_text(
-        screen, "Нажмите ПРОБЕЛ, чтобы сыграть снова",
+        screen, 'Нажмите ПРОБЕЛ, чтобы сыграть снова',
         font_small, HINT_COLOR, 140
     )
     pygame.display.update()
@@ -413,7 +414,6 @@ def transition_state(new_state, game_state, snake, apple):
 
 def main():
     """Основной игровой цикл."""
-    # Инициализация PyGame должна происходить здесь, а не в глобальной зоне!
     pygame.init()
 
     font_large = pygame.font.Font(None, 72)
